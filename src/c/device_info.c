@@ -89,9 +89,9 @@ void print_device_basic_info(int device_id){
     else if(prop.major == 5){printf(" (Maxwell) ");}
     else if(prop.major == 3){printf(" (Kepler) ");}
 
-    printf("\n Global Memory: %s\n", memory_str);
-    printf(" Multiprocessors: %d\n", prop.multiProcessorCount);
-    printf(" Compatible: %s\n", is_device_compatible(device_id) ? "Yes" : "No");
+    printf("\nGlobal Memory: %s\n", memory_str);
+    printf("Multiprocessors: %d\n", prop.multiProcessorCount);
+    printf("Compatible: %s\n", is_device_compatible(device_id) ? "Yes" : "No");
 }
 
 void print_device_memory_info(int device_id){
@@ -102,26 +102,26 @@ void print_device_memory_info(int device_id){
     printf("\nMemory Information:\n");
     
     format_bytes(prop.totalGlobalMem, buffer, sizeof(buffer));
-    printf(" Global Memory: %s\n", buffer);
+    printf("Global Memory: %s\n", buffer);
 
     format_bytes(prop.totalConstMem, buffer, sizeof(buffer));
-    printf(" Constant Memory: %s\n", buffer);
+    printf("Constant Memory: %s\n", buffer);
 
     format_bytes(prop.sharedMemPerBlock, buffer, sizeof(buffer));
-    printf(" Shared Memory per Block: %s\n", buffer);
+    printf("Shared Memory per Block: %s\n", buffer);
 
     if(prop.l2CacheSize > 0){
         format_bytes(prop.l2CacheSize, buffer, sizeof(buffer));
-        printf(" L2 Cache Size: %s\n", buffer);
+        printf("L2 Cache Size: %s\n", buffer);
     }
 
     format_frequency(prop.memoryClockRate, buffer, sizeof(buffer));
-    printf(" Memory Clock Rate: %s\n", buffer);
-    printf(" Memory Bus Width: %d bits\n", prop.memoryBusWidth);
+    printf("Memory Clock Rate: %s\n", buffer);
+    printf("Memory Bus Width: %d bits\n", prop.memoryBusWidth);
 
     // Calculate Theoretical Bandwidth
     double bandwidth = 2.0 * prop.memoryClockRate * (prop.memoryBusWidth / 8) / 1.0e6;
-    printf(" Memory Bandwidth (theoretical): %.1f GB/s\n", bandwidth);
+    printf("Memory Bandwidth (theoretical): %.1f GB/s\n", bandwidth);
 }
 
 void print_device_compute_info(int device_id){
@@ -130,16 +130,16 @@ void print_device_compute_info(int device_id){
     char buffer[64];
 
     printf("\nCompute Information\n");
-    printf(" Multiprocessors: %d\n", prop.multiProcessorCount);
+    printf("Multiprocessors: %d\n", prop.multiProcessorCount);
 
     // Estimate CUDA cores
     int estimated_cores = prop.multiProcessorCount * 128;
-    printf(" CUDA Cores: %d\n", estimated_cores);
+    printf("CUDA Cores: %d\n", estimated_cores);
 
     format_frequency(prop.clockRate, buffer, sizeof(buffer));
-    printf(" GPU Clock Rate: %s\n", buffer);
-    printf(" Warp Size: %d\n", prop.warpSize);
-    printf(" Registers per Block: %d\n", prop.regsPerBlock);
+    printf("GPU Clock Rate: %s\n", buffer);
+    printf("Warp Size: %d\n", prop.warpSize);
+    printf("Registers per Block: %d\n", prop.regsPerBlock);
 }
 
 void print_device_thread_info(int device_id){
@@ -147,10 +147,10 @@ void print_device_thread_info(int device_id){
     check_cuda_error(cudaGetDeviceProperties(&prop, device_id), "cudaGetDeviceProperties");
 
     printf("\nThread Information:\n");
-    printf(" Max Threads per Block: %d\n", prop.maxThreadsPerBlock);
-    printf(" Max Threads per Multiprocessor: %d\n", prop.maxThreadsPerMultiProcessor);
-    printf(" Max Blcok Dimensions: %d x %d x %d\n", prop.maxThreadsDim[0], prop.maxThreadsDim[1], prop.maxThreadsDim[2]);
-    printf(" Max Grid Dimensions: %d x %d x %d\n", prop.maxGridSize[0], prop.maxGridSize[1], prop.maxGridSize[2]);
+    printf("Max Threads per Block: %d\n", prop.maxThreadsPerBlock);
+    printf("Max Threads per Multiprocessor: %d\n", prop.maxThreadsPerMultiProcessor);
+    printf("Max Blcok Dimensions: %d x %d x %d\n", prop.maxThreadsDim[0], prop.maxThreadsDim[1], prop.maxThreadsDim[2]);
+    printf("Max Grid Dimensions: %d x %d x %d\n", prop.maxGridSize[0], prop.maxGridSize[1], prop.maxGridSize[2]);
 }
 
 void print_device_detailed_info(int device_id){
@@ -165,9 +165,9 @@ void print_device_detailed_info(int device_id){
     check_cuda_error(cudaGetDeviceProperties(&prop, device_id), "cudaGetDeviceProperties");
 
     printf("\nTexture Memory Limits:\n");
-    printf(" 1D Texture: %d\n", prop.maxTexture1D);
-    printf(" 2D Texture: %d x %d\n", prop.maxTexture2D[0], prop.maxTexture2D[1]);
-    printf(" 3D Texture: %d x %d x %d\n", prop.maxTexture3D[0], prop.maxTexture3D[1], prop.maxTexture3D[2]);
+    printf("1D Texture: %d\n", prop.maxTexture1D);
+    printf("2D Texture: %d x %d\n", prop.maxTexture2D[0], prop.maxTexture2D[1]);
+    printf("3D Texture: %d x %d x %d\n\n", prop.maxTexture3D[0], prop.maxTexture3D[1], prop.maxTexture3D[2]);
 }
 
 void print_system_info(void){
@@ -206,8 +206,8 @@ void print_all_devices(void){
     }
 
     // Summary
+    printf("Summary\n");
     printf("======================================================\n");
-    printf("Summary:\n");
     for(int i=0; i < device_count; i++){
         print_device_basic_info(i);
         printf("\n");
