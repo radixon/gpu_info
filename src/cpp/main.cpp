@@ -1,3 +1,4 @@
+// src/cpp/main.cpp
 #include <cuda_runtime.h>
 #include <iostream>
 #include <exception>

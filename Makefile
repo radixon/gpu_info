@@ -32,7 +32,7 @@ BUILD_DIR = build
 C_SOURCES = $(C_DIR)/main.c $(C_DIR)/device_info.c
 C_HEADERS = $(C_DIR)/device_info.h
 CPP_SOURCES = $(CPP_DIR)/main.cpp $(CPP_DIR)/device_info.cpp
-CPP_HEADERS = $(CPP_DIR)/device_info.cpp
+CPP_HEADERS = $(CPP_DIR)/device_info.hpp
 
 # Object Files
 C_OBJECTS = $(BUILD_DIR)/c_main.o $(BUILD_DIR)/c_device_info.o
@@ -94,7 +94,7 @@ $(BUILD_DIR)/cpp_main.o: $(CPP_DIR)/main.cpp $(CPP_HEADERS)
 	$(CXX) $(CXX_FLAGS) $(INCLUDES) -c $< -o $@
 
 # Compile Device Info
-$(BUILD_DIR)/cpp_device_info.o: $(CPP_DIR)/device_info.cpp $(CPP_HEADERS)
+$(BUILD_DIR)/cpp_device_info.o: $(CPP_SOURCES) $(CPP_HEADERS)
 	@echo "$(YELLOW)Compiling C++ device info$(NC)"
 	$(CXX) $(CXX_FLAGS) $(INCLUDES) -c $< -o $@
 

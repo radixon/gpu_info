@@ -1,3 +1,4 @@
+// src/cpp/device_info.cpp
 #include "device_info.h"
 #include <iostream>
 #include <sstream>

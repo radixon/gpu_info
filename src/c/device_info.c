@@ -1,3 +1,4 @@
+// src/c/device_info.h
 #include "device_info.h"
 #include <cuda_runtime.h>
 #include <stdio.h>

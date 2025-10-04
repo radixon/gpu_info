@@ -1,3 +1,4 @@
+// src/c/device_info.h
 #ifndef DEVICE_INFO_C_H
 #define DEVICE_INFO_C_H
 

@@ -1,3 +1,4 @@
+// src/c/main.c
 #include <stdio.h>
 #include "device_info.h"
 

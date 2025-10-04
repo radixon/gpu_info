@@ -1,3 +1,4 @@
+// src/cpp/device_info.hpp
 #ifndef DEVICE_INFO_CPP_H
 #define DEVICE_INFO_CPP_H
 
